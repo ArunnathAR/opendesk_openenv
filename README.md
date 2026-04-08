@@ -1,3 +1,12 @@
+---
+title: Openenv
+emoji: 🚀
+colorFrom: pink
+colorTo: green
+sdk: docker
+pinned: false
+---
+
 # OpsDesk OpenEnv
 
 OpsDesk OpenEnv is a Python environment that simulates a real-world support operations workflow. Instead of a toy puzzle, the agent has to triage customer tickets, manage incident communication, respect dependencies, and close work in a sensible order through the standard `reset()`, `step()`, and `state()` API.
