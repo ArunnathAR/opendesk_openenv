@@ -1,0 +1,36 @@
+name: opsdesk-openenv
+version: 0.1.0
+description: >
+  A real-world OpenEnv-compatible support operations simulator where agents
+  triage incidents, recover service health, and clear business queues.
+entrypoint:
+  module: opsdesk_openenv.client
+  class: OpsDeskEnv
+api:
+  methods:
+    - reset
+    - step
+    - state
+models:
+  action: opsdesk_openenv.models.OpsDeskAction
+  observation: opsdesk_openenv.models.OpsDeskObservation
+  state: opsdesk_openenv.models.OpsDeskState
+  step_result: opsdesk_openenv.models.StepResult
+tasks:
+  - id: easy_inbox
+    difficulty: easy
+    description: Clear a straightforward queue of support tickets.
+  - id: medium_incident
+    difficulty: medium
+    description: Handle an active service incident while keeping customers updated.
+  - id: hard_backlog
+    difficulty: hard
+    description: Resolve a mixed queue with dependencies, VIPs, and SLA pressure.
+deployment:
+  platform: huggingface-spaces
+  sdk: docker
+  dockerfile: Dockerfile
+evaluation:
+  graders_module: opsdesk_openenv.graders
+  baseline_script: inference.py
+  score_range: [0.0, 1.0]

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opsdesk-openenv"
+version = "0.1.0"
+description = "A real-world OpenEnv environment for support operations triage."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "OpenEnv OpsDesk" }]
+dependencies = [
+  "gradio>=4.44.0,<6",
+  "pyyaml>=6.0.1,<7",
+  "openai>=1.40.0,<2",
+]
+
+[project.scripts]
+opsdesk-baseline = "opsdesk_openenv.baseline:main"
+opsdesk-space = "app:main"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["opsdesk_openenv*"]
